@@ -1,3 +1,14 @@
+const {
+    loginLimiter,
+    registrationLimiter,
+    otpResendLimiter,
+    otpVerificationLimiter,
+    passwordResetLimiter,
+    resetPasswordLimiter,
+    changePasswordLimiter,
+    googleAuthLimiter,
+    refreshLimiter
+} = require("../middleware/rateLimiter");
 const crypto = require("node:crypto");
 const PasswordResetToken = require("../models/PasswordResetToken");
 const {
@@ -28,7 +39,7 @@ const User = require("../models/User");
 
 const router = express.Router();
 
-router.post("/register", async (req, res) => {
+	router.post("/register", registrationLimiter, async (req, res) => {
     try {
         const {
             name,
@@ -143,7 +154,7 @@ router.post("/register", async (req, res) => {
         });
     }
 });
-router.post("/register/verify-otp", async (req, res) => {
+router.post("/register/verify-otp",otpVerificationLimiter, async (req, res) => {
     try {
         const { challengeId, otp } = req.body || {};
 
@@ -200,7 +211,7 @@ router.post("/register/verify-otp", async (req, res) => {
         });
     }
 });
-router.post("/login", async (req, res) => {
+router.post("/login",loginLimiter, async (req, res) => {
     try {
         const { identifier, password } = req.body;
 
@@ -277,7 +288,7 @@ return res.status(200).json({
     });
 }
 });
-router.post("/login/verify-otp", async (req, res) => {
+router.post("/login/verify-otp",otpVerificationLimiter, async (req, res) => {
     try {
         const { challengeId, otp } = req.body || {};
 
@@ -329,7 +340,7 @@ router.post("/login/verify-otp", async (req, res) => {
         });
     }
 });
-router.post("/forgot-password", async (req, res) => {
+router.post("/forgot-password",passwordResetLimiter, async (req, res) => {
 
     try {
 
@@ -440,7 +451,7 @@ router.post("/forgot-password", async (req, res) => {
         });
     }
 });
-router.post("/reset-password", async (req, res) => {
+router.post("/reset-password", resetPasswordLimiter,async (req, res) => {
 
     try {
 
@@ -607,7 +618,7 @@ router.post("/reset-password", async (req, res) => {
     }
 });
 
-router.post("/resend-otp", async (req, res) => {
+router.post("/resend-otp",otpResendLimiter, async (req, res) => {
 
     try {
 
@@ -713,7 +724,7 @@ router.post("/logout", async (req, res) => {
         });
     }
 });
-router.post("/google", async (req, res) => {
+router.post("/google", googleAuthLimiter,async (req, res) => {
     try {
         const { credential } = req.body;
 
@@ -794,7 +805,7 @@ try {
         });
     }
 });
-router.post("/refresh", async (req, res) => {
+router.post("/refresh", refreshLimiter,async (req, res) => {
     try {
         const refreshToken = req.cookies.refreshToken;
 
@@ -921,7 +932,7 @@ router.patch("/profile", authenticate, async (req, res) => {
         });
     }
 });
-router.post("/change-password", authenticate, async (req, res) => {
+router.post("/change-password", authenticate, changePasswordLimiter,async (req, res) => {
     try {
         const {
             currentPassword,
