@@ -1,0 +1,261 @@
+:root {
+    --background: #faf8f3;
+    --surface: #ffffff;
+    --text: #292620;
+    --muted: #716b62;
+    --accent: #9a783d;
+    --border: #e6dfd3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Header */
+
+.legal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 6%;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.legal-logo {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.legal-logo span {
+    color: var(--accent);
+}
+
+.back-link {
+    padding: 8px 24px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    color: var(--accent);
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.back-link:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* Legal content */
+
+.legal-container {
+    max-width: 900px;
+    margin: 48px auto;
+    padding: 48px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, serif;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: 38px;
+    margin: 0 0 12px;
+}
+
+h2 {
+    font-size: 23px;
+    margin: 36px 0 14px;
+}
+
+h3 {
+    font-size: 20px;
+}
+
+p {
+    margin: 12px 0;
+}
+
+.last-updated {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+ul {
+    padding-left: 24px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+a {
+    color: var(--accent);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* About page */
+
+.about-container {
+    max-width: 1050px;
+}
+
+.about-hero {
+    padding: 60px 30px;
+    background: #f5efe4;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.about-label {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.about-hero h1 {
+    font-size: 46px;
+    margin: 24px 0;
+}
+
+.about-hero p {
+    max-width: 580px;
+    margin: 0 auto 28px;
+    color: var(--muted);
+}
+
+.primary-button {
+    display: inline-block;
+    background: #292620;
+    color: white;
+    padding: 12px 28px;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.2s ease;
+}
+
+.primary-button:hover {
+    background: #494237;
+}
+
+/* Feature cards */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 28px 0;
+}
+
+.feature-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.feature-card h3 {
+    margin-top: 0;
+}
+
+.feature-card p {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+.legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 20px 0;
+}
+
+/* Footer */
+
+.legal-footer {
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid var(--border);
+}
+
+.legal-footer a {
+    display: inline-block;
+    margin: 5px 12px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.legal-footer a:hover {
+    text-decoration: underline;
+}
+
+.legal-footer p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+
+    .legal-header {
+        padding: 15px 20px;
+    }
+
+    .legal-container {
+        margin: 20px 14px;
+        padding: 24px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .about-hero {
+        padding: 35px 20px;
+    }
+
+    .about-hero h1 {
+        font-size: 32px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .legal-logo {
+        font-size: 24px;
+    }
+
+    .back-link {
+        padding: 6px 16px;
+    }
+}

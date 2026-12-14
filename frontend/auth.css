@@ -1484,3 +1484,24 @@ a:focus-visible {
 .reset-page .primary-button {
     margin-top: 10px;
 }
+.auth-legal-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #716b62;
+}
+
+.auth-legal-links a {
+    color: #9a783d;
+    font-weight: 400;
+    text-decoration: none;
+}
+
+.auth-legal-links a:hover {
+    text-decoration: underline;
+}
