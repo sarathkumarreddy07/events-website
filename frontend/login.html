@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   
+    <title>Sign In | Spot Events</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&display=swap"
+          rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/auth.css">
+</head>
+
+<body class="auth-page">
+
+    <!-- Animated Background -->
+    <div class="ambient-background" aria-hidden="true">
+        <div class="gradient-orb orb-one"></div>
+        <div class="gradient-orb orb-two"></div>
+        <div class="gradient-orb orb-three"></div>
+        <div class="decorative-wave wave-top"></div>
+        <div class="decorative-wave wave-bottom"></div>
+    </div>
+
+    <main class="auth-layout">
+
+        <!-- LEFT PANEL -->
+        <section class="brand-panel">
+
+            <div class="brand-logo">
+                <div class="logo-icon">
+                    <i data-lucide="ticket"></i>
+                </div>
+
+                <span>Spot Events</span>
+            </div>
+
+            <div class="brand-tagline">
+                <span class="gold-line"></span>
+                BOOK · ATTEND · CREATE
+                <span class="gold-line"></span>
+            </div>
+
+            <div class="brand-content">
+
+                <h1>
+                    Book. Attend.
+                    <br>
+                    <em>Create Events.</em>
+                </h1>
+
+                <div class="gold-divider"></div>
+
+                <p class="brand-description">
+                    Discover sporting events, concerts, festivals
+                    and more. Book your next experience or host
+                    your own event and reach a wider audience.
+                </p>
+
+                <!-- Event Categories -->
+                <div class="event-categories">
+
+                    <div class="category-card">
+                        <i data-lucide="trophy"></i>
+                        <span>Sports</span>
+                        <small>Events</small>
+                    </div>
+
+                    <div class="category-card">
+                        <i data-lucide="music"></i>
+                        <span>Concerts</span>
+                        <small>& Live Shows</small>
+                    </div>
+
+                    <div class="category-card">
+                        <i data-lucide="calendar-days"></i>
+                        <span>Festivals</span>
+                        <small>& Cultural</small>
+                    </div>
+
+                    <div class="category-card">
+                        <i data-lucide="users"></i>
+                        <span>Host</span>
+                        <small>Your Event</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="brand-footer">
+                Extraordinary experiences begin here.
+            </div>
+
+        </section>
+
+        <!-- RIGHT PANEL -->
+        <section class="auth-panel">
+
+            <div class="auth-card">
+
+                <header class="auth-header">
+
+                    <h2>Welcome</h2>
+
+                    <div class="gold-divider"></div>
+
+                    <p>Sign in to your Spot Events account</p>
+
+                </header>
+
+                <!-- Authentication Messages -->
+                <div id="authMessage"
+                     class="auth-message"
+                     role="status"
+                     aria-live="polite"
+                     hidden>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" method="post">
+
+                    <!-- Email or Mobile Number -->
+                    <div class="form-group">
+
+                        <label for="identifier">
+                            Email or Mobile Number
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i data-lucide="user"></i>
+
+                            <input
+                                type="text"
+                                id="identifier"
+                                name="identifier"
+                                placeholder="Enter your email or mobile number"
+                                autocomplete="username"
+                                maxlength="254"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i data-lucide="lock-keyhole"></i>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                maxlength="128"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="password-toggle"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                            >
+                                <i data-lucide="eye"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+                    <div class="forgot-password-link">
+    <a href="/forgot-password.html">
+        Forgot Password?
+    </a>
+</div>
+                    <!-- Sign In Button -->
+                    <button
+                        type="submit"
+                        id="loginButton"
+                        class="primary-button"
+                        disabled
+                    >
+
+                        <span class="button-text">
+                            Sign In
+                        </span>
+
+                        <i data-lucide="arrow-right"></i>
+
+                        <span class="button-loader" hidden></span>
+
+                    </button>
+
+                </form>
+<!-- OTP Verification Form -->
+<form id="otpForm" hidden>
+
+    <div class="otp-icon">
+        <i data-lucide="shield-check"></i>
+    </div>
+
+    <div class="otp-heading">
+        <h3>Verify Your Identity</h3>
+
+        <p>
+            Enter the six-digit verification code
+            sent to your registered email address.
+        </p>
+    </div>
+
+    <div class="form-group">
+        <label for="otpInput">Verification Code</label>
+
+        <input
+            type="text"
+            id="otpInput"
+            class="otp-input"
+            placeholder="000000"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="6"
+            pattern="[0-9]{6}"
+            required
+        >
+    </div>
+
+    <div class="otp-timer">
+        Code expires in
+        <span id="otpCountdown">01:00</span>
+    </div>
+
+    <button
+        type="submit"
+        id="verifyOtpButton"
+        class="primary-button"
+    >
+        <span class="button-text">Verify & Continue</span>
+
+        <i data-lucide="arrow-right"></i>
+
+        <span class="button-loader" hidden></span>
+    </button>
+
+    <div class="otp-actions">
+
+        <button
+            type="button"
+            id="resendOtpButton"
+            class="otp-link"
+            disabled
+        >
+            Resend Code
+        </button>
+
+        <button
+            type="button"
+            id="backToLoginButton"
+            class="otp-link"
+        >
+            Back to Sign In
+        </button>
+
+    </div>
+
+</form>
+                <!-- Divider -->
+                <div class="auth-divider">
+                    <span></span>
+                    <p>or</p>
+                    <span></span>
+                </div>
+
+                <!-- Google Sign-In -->
+                <div id="googleSignIn" class="google-signin">
+                </div>
+
+                <!-- Registration Link -->
+                <div class="auth-footer">
+
+                    <p>
+                        Don't have an account?
+                        <a href="/register.html">Sign Up</a>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Google Identity Services -->
+<script src="https://accounts.google.com/gsi/client" defer></script>
+
+<!-- Authentication JavaScript -->
+<script src="/auth.js" defer></script>
+
+</body>
+
+
+</html>
