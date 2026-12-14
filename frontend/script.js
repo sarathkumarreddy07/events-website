@@ -306,6 +306,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
 
             const user = await response.json();
+            document.body.classList.remove("auth-loading");
 
             const displayName = user.name || "User";
 
@@ -335,19 +336,31 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             profileContainer.hidden = false;
 
-        } catch (error) {
+       } catch (error) {
 
-            console.error("Profile loading failed:", error);
+    console.error("Profile loading failed:", error);
 
-            const message = document.createElement("p");
+    const loader = document.getElementById("authLoader");
 
-            message.textContent =
-                "Unable to load your profile. Please refresh.";
+    if (loader) {
+        loader.replaceChildren();
 
-            message.setAttribute("role", "alert");
+        const message = document.createElement("p");
+        message.textContent =
+            "Unable to verify your session. Please try again.";
+        message.setAttribute("role", "alert");
 
-            profileContainer.before(message);
-        }
+        const retryButton = document.createElement("button");
+        retryButton.textContent = "Retry";
+        retryButton.className = "auth-retry-button";
+
+        retryButton.addEventListener("click", () => {
+            window.location.reload();
+        });
+
+        loader.append(message, retryButton);
+    }
+}
     }
 
     // Logout
