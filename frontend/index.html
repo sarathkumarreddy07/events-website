@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <link rel="stylesheet" href="static.css" />
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script defer src="script.js"></script>
+    <link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+  </head>
+  <body>
+  <nav class="spot-navbar">
+
+    <a href="/" class="spot-logo">
+        Spot<span>Events</span>
+    </a>
+
+    <div class="spot-nav-links">
+
+        <a href="#featuredHero">Home</a>
+
+        <a href="#communityEvents">Community Events</a>
+
+    </div>
+
+    <!-- Live event search -->
+
+    <div class="spot-search-container">
+
+        <div class="spot-search-box">
+
+            <i data-lucide="search"></i>
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search artists or events..."
+                autocomplete="off"
+                aria-label="Search events"
+            >
+
+            <button type="button" id="clearSearch" aria-label="Clear search">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <div id="searchResults" class="spot-search-results"></div>
+
+    </div>
+
+    <!-- Category filter -->
+
+    <select id="navCategory" class="spot-nav-filter" aria-label="Event category">
+
+        <option value="">All Categories</option>
+        <option value="Music">Music</option>
+        <option value="Sports">Sports</option>
+        <option value="Comedy">Comedy</option>
+        <option value="Arts & Theatre">Arts & Theatre</option>
+        <option value="Film">Film</option>
+
+    </select>
+
+    <!-- City filter -->
+
+    <input
+        type="text"
+        id="navCity"
+        class="spot-nav-filter spot-city-filter"
+        placeholder="Any City"
+        aria-label="Filter by city"
+        autocomplete="off"
+    >
+
+    <!-- Host Event -->
+
+    <a href="/create-event.html" class="spot-host-button">
+        <i data-lucide="plus"></i>
+        Host an Event
+    </a>
+
+    <!-- Existing profile dropdown -->
+
+    <div class="profile-container" id="profileContainer" hidden>
+
+        <button
+            type="button"
+            class="profile-avatar"
+            id="profileButton"
+            aria-label="Open profile menu"
+            aria-expanded="false"
+        >
+            <img id="profileImage" alt="" hidden>
+            <span id="profileInitial">U</span>
+        </button>
+
+        <div class="profile-dropdown" id="profileDropdown" hidden>
+
+            <div class="profile-header">
+                <h5 id="profileName">User</h5>
+                <p id="profileEmail"></p>
+            </div>
+
+            <div class="profile-divider"></div>
+
+            <a href="/profile.html" class="profile-menu-item">
+                <i data-lucide="user"></i>
+                My Profile
+            </a>
+
+            <a href="/my-events.html" class="profile-menu-item">
+                <i data-lucide="calendar-days"></i>
+                My Events
+            </a>
+
+            <div class="profile-divider"></div>
+
+            <button
+                type="button"
+                class="profile-menu-item profile-logout"
+                id="profileLogout"
+            >
+                <i data-lucide="log-out"></i>
+                Logout
+            </button>
+
+        </div>
+
+    </div>
+
+</nav>
+<section class="featured-hero" id="featuredHero">
+
+    <div class="featured-background" id="featuredBackground"></div>
+
+    <div class="featured-overlay"></div>
+
+    <div class="featured-content">
+
+        <span class="featured-label" id="featuredLabel">
+            SPOT EVENTS
+        </span>
+
+        <h1 id="featuredTitle">
+            Discover Experiences.
+            Make Memories.
+        </h1>
+
+        <p id="featuredDescription">
+            Explore extraordinary events and unforgettable experiences.
+        </p>
+
+        <div class="featured-info">
+
+            <span>
+                <i data-lucide="calendar-days"></i>
+                <span id="featuredDate">Upcoming Events</span>
+            </span>
+
+            <span>
+                <i data-lucide="map-pin"></i>
+                <span id="featuredLocation">Discover More</span>
+            </span>
+
+        </div>
+
+        <div class="featured-actions">
+
+            <a href="#communityEvents"
+               id="featuredBookingLink"
+               class="featured-primary-btn">
+                Explore Events
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="featured-controls" id="featuredControls" hidden>
+
+        <button type="button"
+                id="previousSlide"
+                class="featured-arrow"
+                aria-label="Previous event">
+            <i data-lucide="chevron-left"></i>
+        </button>
+
+        <div class="featured-dots" id="featuredDots"></div>
+
+        <button type="button"
+                id="nextSlide"
+                class="featured-arrow"
+                aria-label="Next event">
+            <i data-lucide="chevron-right"></i>
+        </button>
+
+        <button type="button"
+                id="pauseSlide"
+                class="featured-arrow"
+                aria-label="Pause slideshow">
+            <i data-lucide="pause"></i>
+        </button>
+
+    </div>
+
+</section>
+ 
+<section class="spot-discover-section" id="trendingSection">
+
+    <div class="spot-discover-heading">
+        <span class="spot-section-label">EXPLORE THE WORLD</span>
+        <h2>Discover Extraordinary Events</h2>
+        <p>Find your next unforgettable experience.</p>
+    </div>
+
+    <div class="spot-events-grid">
+
+        <!-- Bruno Mars -->
+
+        <article class="spot-event-card">
+
+            <div class="spot-card-image">
+                <img src="https://akamai.sscdn.co/uploadfile/letras/fotos/4/2/d/3/42d3bb83236ac003c3315484f5ce8d7b.jpg"
+                     alt="Bruno Mars" loading="lazy">
+                <span class="spot-card-category">Music</span>
+            </div>
+
+            <div class="spot-card-body">
+
+                <span class="spot-card-status">LIVE MUSIC</span>
+
+                <h3 class="spot-card-title">Bruno Mars</h3>
+
+                <p class="spot-card-description">
+                    Experience incredible vocals, iconic hits and
+                    unforgettable live performances.
+                </p>
+
+                <div class="spot-card-info">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Explore Tour Dates</span>
+                </div>
+
+                <div class="spot-card-info">
+                    <i data-lucide="globe"></i>
+                    <span>International Tour</span>
+                </div>
+
+                <a href="https://www.ticketmaster.com/artist/1466801"
+                   target="_blank" rel="noopener noreferrer"
+                   class="spot-card-button">
+                    Find Tickets
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- Music Events -->
+
+        <article class="spot-event-card">
+
+            <div class="spot-card-image">
+                <img src="https://i1.sndcdn.com/artworks-000018908133-8ygc9e-t1080x1080.jpg"
+                     alt="Music Events" loading="lazy">
+                <span class="spot-card-category">Music</span>
+            </div>
+
+            <div class="spot-card-body">
+
+                <span class="spot-card-status">LIVE ENTERTAINMENT</span>
+
+                <h3 class="spot-card-title">Music & Concerts</h3>
+
+                <p class="spot-card-description">
+                    Discover talented artists, live concerts
+                    and incredible musical experiences.
+                </p>
+
+                <div class="spot-card-info">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Explore Upcoming Shows</span>
+                </div>
+
+                <div class="spot-card-info">
+                    <i data-lucide="globe"></i>
+                    <span>Worldwide</span>
+                </div>
+
+                <a href="https://www.ticketmaster.com/discover/concerts"
+                   target="_blank" rel="noopener noreferrer"
+                   class="spot-card-button">
+                    Explore Concerts
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- Imagine Dragons -->
+
+        <article class="spot-event-card">
+
+            <div class="spot-card-image">
+                <img src="https://vignette.wikia.nocookie.net/imaginedragons/images/0/0b/Origins_car%C3%A1tula.jpg/revision/latest?cb=20200203125736"
+                     alt="Imagine Dragons" loading="lazy">
+                <span class="spot-card-category">Music</span>
+            </div>
+
+            <div class="spot-card-body">
+
+                <span class="spot-card-status">LIVE MUSIC</span>
+
+                <h3 class="spot-card-title">Imagine Dragons</h3>
+
+                <p class="spot-card-description">
+                    Feel the energy of powerful rock anthems
+                    and spectacular live performances.
+                </p>
+
+                <div class="spot-card-info">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Explore Tour Dates</span>
+                </div>
+
+                <div class="spot-card-info">
+                    <i data-lucide="globe"></i>
+                    <span>International Tour</span>
+                </div>
+
+                <a href="https://www.ticketmaster.com/artist/1435919"
+                   target="_blank" rel="noopener noreferrer"
+                   class="spot-card-button">
+                    Find Tickets
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- Met Gala -->
+
+        <article class="spot-event-card">
+
+            <div class="spot-card-image">
+                <img src="https://fashionbombdaily.com/wp-content/uploads/sites/16/2025/12/2-Beyonce-Nicole-Kidman-Venus-Williams-and-Anna-Wintour-Named-Co-Chairs-of-the-2026-Met-Gala.jpg?w=1080"
+                     alt="Met Gala 2026" loading="lazy">
+                <span class="spot-card-category">Fashion</span>
+            </div>
+
+            <div class="spot-card-body">
+
+                <span class="spot-card-status">COMPLETED EVENT</span>
+
+                <h3 class="spot-card-title">Met Gala 2026</h3>
+
+                <p class="spot-card-description">
+                    Explore iconic fashion, red carpet moments
+                    and creative expressions from the Met Gala.
+                </p>
+
+                <div class="spot-card-info">
+                    <i data-lucide="calendar-days"></i>
+                    <span>4 May 2026</span>
+                </div>
+
+                <div class="spot-card-info">
+                    <i data-lucide="map-pin"></i>
+                    <span>New York, USA</span>
+                </div>
+
+                <a href="https://www.vogue.in/topics/met-gala"
+                   target="_blank" rel="noopener noreferrer"
+                   class="spot-card-button">
+                    View Highlights
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- CSK vs RCB -->
+
+        <article class="spot-event-card">
+
+            <div class="spot-card-image">
+                <img src="https://crystalpng.com/wp-content/uploads/2025/09/ipl-logo.png"
+                     alt="Indian Premier League" loading="lazy">
+                <span class="spot-card-category">Sports</span>
+            </div>
+
+            <div class="spot-card-body">
+
+                <span class="spot-card-status">CRICKET</span>
+
+                <h3 class="spot-card-title">CSK vs RCB</h3>
+
+                <p class="spot-card-description">
+                    Follow one of cricket's exciting rivalries
+                    and discover upcoming IPL fixtures.
+                </p>
+
+                <div class="spot-card-info">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Check Match Schedule</span>
+                </div>
+
+                <div class="spot-card-info">
+                    <i data-lucide="map-pin"></i>
+                    <span>India</span>
+                </div>
+
+                <a href="https://www.iplt20.com/"
+                   target="_blank" rel="noopener noreferrer"
+                   class="spot-card-button">
+                    Explore Matches
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- Formula 1 -->
+
+        <article class="spot-event-card">
+
+            <div class="spot-card-image">
+                <img src="https://imgcdn.stablediffusionweb.com/2024/9/16/66b96b88-a594-4ccc-b127-deadcd787ef1.jpg"
+                     alt="Formula 1" loading="lazy">
+                <span class="spot-card-category">Motorsport</span>
+            </div>
+
+            <div class="spot-card-body">
+
+                <span class="spot-card-status">RACING</span>
+
+                <h3 class="spot-card-title">Formula 1</h3>
+
+                <p class="spot-card-description">
+                    Experience high-speed racing, iconic circuits
+                    and world-class motorsport.
+                </p>
+
+                <div class="spot-card-info">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Explore Race Calendar</span>
+                </div>
+
+                <div class="spot-card-info">
+                    <i data-lucide="globe"></i>
+                    <span>International Circuits</span>
+                </div>
+
+                <a href="https://tickets.formula1.com/en"
+                   target="_blank" rel="noopener noreferrer"
+                   class="spot-card-button">
+                    Find Tickets
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- FIFA World Cup -->
+
+        <article class="spot-event-card">
+
+            <div class="spot-card-image">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTa8_znVnjPcIlZiPOxwSK0hAOn_SkGReD5u8glH5idxWbkSQer-Bxrmqc&s=10"
+                     alt="FIFA World Cup 2026" loading="lazy">
+                <span class="spot-card-category">Sports</span>
+            </div>
+
+            <div class="spot-card-body">
+
+                <span class="spot-card-status">COMPLETED EVENT</span>
+
+                <h3 class="spot-card-title">FIFA World Cup 2026</h3>
+
+                <p class="spot-card-description">
+                    Relive unforgettable football moments
+                    from the world's biggest football tournament.
+                </p>
+
+                <div class="spot-card-info">
+                    <i data-lucide="calendar-days"></i>
+                    <span>11 Jun – 19 Jul 2026</span>
+                </div>
+
+                <div class="spot-card-info">
+                    <i data-lucide="map-pin"></i>
+                    <span>USA, Canada & Mexico</span>
+                </div>
+
+                <a href="https://www.fifa.com/en/articles/match-schedule-fixtures-results-teams-stadiums"
+                   target="_blank" rel="noopener noreferrer"
+                   class="spot-card-button">
+                    View Highlights
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- Google AI Workshop -->
+
+        <article class="spot-event-card">
+
+            <div class="spot-card-image">
+                <img src="https://chambermaster.blob.core.windows.net/images/events/3120/18687/EventSNPImage_BES%20icon%20October%202025.png"
+                     alt="Google AI Workshop" loading="lazy">
+                <span class="spot-card-category">Technology</span>
+            </div>
+
+            <div class="spot-card-body">
+
+                <span class="spot-card-status">LEARNING</span>
+
+                <h3 class="spot-card-title">Google AI Workshop</h3>
+
+                <p class="spot-card-description">
+                    Explore artificial intelligence, build practical
+                    skills and discover new technologies.
+                </p>
+
+                <div class="spot-card-info">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Upcoming Workshops</span>
+                </div>
+
+                <div class="spot-card-info">
+                    <i data-lucide="globe"></i>
+                    <span>Online & In-person</span>
+                </div>
+
+                <a href="https://developers.google.com/community/build-with-ai"
+                   target="_blank" rel="noopener noreferrer"
+                   class="spot-card-button">
+                    Explore Workshops
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- Yoga Day -->
+
+        <article class="spot-event-card">
+
+            <div class="spot-card-image">
+                <img src="https://static.vecteezy.com/system/resources/previews/001/200/650/original/international-yoga-day-poster-with-posing-silhouettes-vector.jpg"
+                     alt="International Yoga Day" loading="lazy">
+                <span class="spot-card-category">Wellness</span>
+            </div>
+
+            <div class="spot-card-body">
+
+                <span class="spot-card-status">COMPLETED EVENT</span>
+
+                <h3 class="spot-card-title">Yoga Day Celebration 2026</h3>
+
+                <p class="spot-card-description">
+                    Celebrate mindfulness, movement and
+                    well-being through the practice of yoga.
+                </p>
+
+                <div class="spot-card-info">
+                    <i data-lucide="calendar-days"></i>
+                    <span>21 June 2026</span>
+                </div>
+
+                <div class="spot-card-info">
+                    <i data-lucide="globe"></i>
+                    <span>Worldwide</span>
+                </div>
+
+                <a href="https://www.un.org/en/observances/yoga-day"
+                   target="_blank" rel="noopener noreferrer"
+                   class="spot-card-button">
+                    Learn More
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- Marathon -->
+
+        <article class="spot-event-card">
+
+            <div class="spot-card-image">
+                <img src="https://nextfitlife.com/wp-content/uploads/2024/03/10k-Running-Tips-Maximize-Your-Performanc.jpg"
+                     alt="10K Running Event" loading="lazy">
+                <span class="spot-card-category">Fitness</span>
+            </div>
+
+            <div class="spot-card-body">
+
+                <span class="spot-card-status">OUTDOOR ACTIVITY</span>
+
+                <h3 class="spot-card-title">10K Running Events</h3>
+
+                <p class="spot-card-description">
+                    Challenge yourself, stay active and connect
+                    with passionate running communities.
+                </p>
+
+                <div class="spot-card-info">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Explore Upcoming Runs</span>
+                </div>
+
+                <div class="spot-card-info">
+                    <i data-lucide="map-pin"></i>
+                    <span>Across India</span>
+                </div>
+
+                <a href="https://register.novarace.in/events/race/10k/"
+                   target="_blank" rel="noopener noreferrer"
+                   class="spot-card-button">
+                    Find Running Events
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- Anirudh -->
+
+        <article class="spot-event-card">
+
+            <div class="spot-card-image">
+                <img src="https://i.pinimg.com/originals/dd/c9/ab/ddc9ab7eb0f6ce83d3bf6f61e1ac09b2.jpg"
+                     alt="Rockstar Anirudh" loading="lazy">
+                <span class="spot-card-category">Music</span>
+            </div>
+
+            <div class="spot-card-body">
+
+                <span class="spot-card-status">LIVE MUSIC</span>
+
+                <h3 class="spot-card-title">Rockstar Anirudh</h3>
+
+                <p class="spot-card-description">
+                    Experience electrifying music, chart-topping
+                    hits and energetic live performances.
+                </p>
+
+                <div class="spot-card-info">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Explore Tour Dates</span>
+                </div>
+
+                <div class="spot-card-info">
+                    <i data-lucide="globe"></i>
+                    <span>International Performances</span>
+                </div>
+
+                <a href="https://www.ticketmaster.com/artist/2176327"
+                   target="_blank" rel="noopener noreferrer"
+                   class="spot-card-button">
+                    Find Tickets
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- Stand-up Comedy -->
+
+        <article class="spot-event-card">
+
+            <div class="spot-card-image">
+                <img src="https://grillo.pe/wp-content/uploads/2025/08/01_NADA-Show-Stand-up-Comedy-GRILLO.PE_.jpg"
+                     alt="Stand-up Comedy" loading="lazy">
+                <span class="spot-card-category">Comedy</span>
+            </div>
+
+            <div class="spot-card-body">
+
+                <span class="spot-card-status">ENTERTAINMENT</span>
+
+                <h3 class="spot-card-title">Stand-up Comedy</h3>
+
+                <p class="spot-card-description">
+                    Take a break and enjoy hilarious performances
+                    from talented comedians.
+                </p>
+
+                <div class="spot-card-info">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Explore Upcoming Shows</span>
+                </div>
+
+                <div class="spot-card-info">
+                    <i data-lucide="map-pin"></i>
+                    <span>Multiple Locations</span>
+                </div>
+
+                <a href="https://www.ticketmaster.com/explore/comedy"
+                   target="_blank" rel="noopener noreferrer"
+                   class="spot-card-button">
+                    Find Shows
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+<section class="world-section" id="globalEvents">
+
+    <div class="world-heading">
+
+        <div>
+            <span class="world-eyebrow">
+                THE WORLD IS YOUR STAGE
+            </span>
+
+            <h2>Explore Events Across the Globe</h2>
+
+            <p>
+                Discover extraordinary experiences in iconic
+                destinations around the world.
+            </p>
+        </div>
+
+        <div class="world-navigation">
+
+            <button type="button"
+                    id="worldPrevious"
+                    aria-label="Previous destinations">
+                <i data-lucide="chevron-left"></i>
+            </button>
+
+            <button type="button"
+                    id="worldNext"
+                    aria-label="Next destinations">
+                <i data-lucide="chevron-right"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Destination cards generated dynamically -->
+
+    <div class="world-destinations" id="worldDestinations"></div>
+
+    <!-- Events for the selected destination -->
+
+    <div class="world-results" id="worldResults" hidden>
+
+        <div class="world-results-heading">
+
+            <div>
+                <span class="world-eyebrow">DISCOVER WHAT'S ON</span>
+
+                <h3 id="worldResultsTitle">
+                    Upcoming Events
+                </h3>
+            </div>
+
+            <button type="button"
+                    id="worldClose"
+                    class="world-close-button"
+                    aria-label="Close destination events">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <p class="world-message"
+           id="worldMessage"
+           role="status"
+           aria-live="polite"></p>
+
+        <div class="world-events-grid" id="worldEventsGrid"></div>
+
+    </div>
+
+</section>
+<section id="about" class="spot-about-section">
+
+    <div class="spot-about-layout">
+
+        <div class="spot-about-visual">
+
+            <img
+                src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200"
+                alt="Live event experience"
+                loading="lazy"
+            >
+
+            <div class="spot-about-image-label">
+                <i data-lucide="sparkles"></i>
+                Experiences Worth Remembering
+            </div>
+
+        </div>
+
+        <div class="spot-about-content">
+
+            <span class="spot-about-label">
+                THE STORY BEHIND SPOT EVENTS
+            </span>
+
+            <h2>
+                Beyond Tickets.
+                <br>
+                <span>Beyond Ordinary.</span>
+            </h2>
+
+            <p>
+                We believe the best memories are made through
+                experiences. Spot Events brings entertainment,
+                culture, creativity and communities together
+                in one place.
+            </p>
+
+            <p>
+                From international concerts and sporting events
+                to independent creators hosting their first event,
+                we make discovering and sharing experiences simpler.
+            </p>
+
+            <div class="spot-about-features">
+
+                <div class="spot-about-feature">
+                    <div class="spot-about-icon">
+                        <i data-lucide="globe"></i>
+                    </div>
+
+                    <div>
+                        <h4>Global Discovery</h4>
+                        <p>Explore events across destinations.</p>
+                    </div>
+                </div>
+
+                <div class="spot-about-feature">
+                    <div class="spot-about-icon">
+                        <i data-lucide="users"></i>
+                    </div>
+
+                    <div>
+                        <h4>Creator First</h4>
+                        <p>Create and publish events for free.</p>
+                    </div>
+                </div>
+
+                <div class="spot-about-feature">
+                    <div class="spot-about-icon">
+                        <i data-lucide="ticket"></i>
+                    </div>
+
+                    <div>
+                        <h4>Connected Experiences</h4>
+                        <p>Discover events and access ticket links.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <a href="#trendingSection" class="spot-about-button">
+                Discover Your Next Experience
+                <i data-lucide="arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- Community Events Section -->
+
+<section class="community-events-section" id="communityEvents">
+
+    <div class="community-container">
+
+        <div class="community-heading">
+
+            <div>
+                <span class="community-eyebrow">
+                    DISCOVER SOMETHING DIFFERENT
+                </span>
+
+                <h2>Community Events</h2>
+
+                <p>
+                    Discover unique experiences hosted by independent
+                    creators, influencers and local communities.
+                </p>
+            </div>
+
+            <a href="/create-event.html"
+               class="community-create-button">
+
+                <i data-lucide="plus"></i>
+                Host an Event
+
+            </a>
+
+        </div>
+
+        <!-- Loading State -->
+
+        <div id="communityLoading" class="community-loading">
+            Loading community events...
+        </div>
+
+        <!-- Event Cards -->
+
+        <div id="communityEventsGrid"
+             class="community-events-grid"
+             hidden>
+        </div>
+
+        <!-- Empty State -->
+
+        <div id="communityEmpty" class="community-empty" hidden>
+
+            <i data-lucide="calendar-plus"></i>
+
+            <h3>Be the first to create an experience.</h3>
+
+            <p>
+                Create your own event and bring your community together.
+            </p>
+
+            <a href="/create-event.html" class="create-event-button">
+    <i data-lucide="plus"></i>
+    <span>Create New Event</span>
+</a>
+
+        </div>
+
+        <!-- Error State -->
+
+        <div id="communityError" class="community-error" hidden>
+
+            <p>Unable to load community events.</p>
+
+            <button id="communityRetryButton" type="button">
+                Try Again
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="host-event-banner">
+
+    <div class="host-event-content">
+
+        <span class="host-event-label">
+            SPOT EVENTS FOR CREATORS
+        </span>
+
+        <h2>Great Events Begin With You.</h2>
+
+        <p>
+            Bring people together, share your passion and turn
+            your ideas into unforgettable experiences.
+            Create and publish your events for free.
+        </p>
+
+        <div class="host-event-benefits">
+
+            <span>
+                <i data-lucide="check-circle"></i>
+                Free Publishing
+            </span>
+
+            <span>
+                <i data-lucide="check-circle"></i>
+                Flexible Pricing
+            </span>
+
+            <span>
+                <i data-lucide="check-circle"></i>
+                Easy Management
+            </span>
+
+        </div>
+
+        <div class="host-event-actions">
+
+            <a href="/create-event.html" class="host-primary-btn">
+                Create Your Own Event
+                <i data-lucide="arrow-right"></i>
+            </a>
+
+            <a href="/my-events.html" class="host-secondary-btn">
+                My Events
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="host-event-visual">
+
+        <div class="host-icon-card host-card-calendar">
+            <i data-lucide="calendar-days"></i>
+        </div>
+
+        <div class="host-icon-card host-card-ticket">
+            <i data-lucide="ticket"></i>
+        </div>
+
+        <div class="host-icon-card host-card-users">
+            <i data-lucide="users"></i>
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="spot-footer" id="contact">
+
+    <div class="spot-footer-grid">
+
+        <!-- BRAND AND SOCIAL MEDIA -->
+
+        <div class="footer-brand-section">
+
+            <a href="/" class="footer-logo">
+                Spot<span>Events</span>
+            </a>
+
+            <p class="footer-tagline">
+                Life is better live.
+            </p>
+
+            <p class="footer-description">
+                Discover extraordinary experiences, explore events
+                across the world and bring your own ideas to life.
+                Your next unforgettable moment starts here.
+            </p>
+
+            <div class="footer-social-section">
+
+                <h4>Connect With Us</h4>
+
+                <div class="footer-social-icons">
+
+                    <!-- Instagram -->
+
+                    <a href="https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=rcplhln"
+                       class="footer-social-icon instagram"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Instagram"
+                       title="Instagram">
+
+                        <i class="bi bi-instagram"></i>
+
+                    </a>
+
+                    <!-- Facebook -->
+
+                    <a href="https://www.facebook.com/share/1HzKQzcWXk/"
+                       class="footer-social-icon facebook"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Facebook"
+                       title="Facebook">
+
+                        <i class="bi bi-facebook"></i>
+
+                    </a>
+
+                    <!-- LinkedIn -->
+
+                    <a href="https://www.linkedin.com/in/p-sarath-kumar-reddy-99a550395"
+                       class="footer-social-icon linkedin"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="LinkedIn"
+                       title="LinkedIn">
+
+                        <i class="bi bi-linkedin"></i>
+
+                    </a>
+
+                    <!-- Twitter / X -->
+
+                    <a href="https://x.com/Sarath290305"
+                       class="footer-social-icon twitter"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="X"
+                       title="X">
+
+                        <i class="bi bi-twitter-x"></i>
+
+                    </a>
+
+                    <!-- Reddit -->
+
+                    <a href="https://www.reddit.com/u/Skrdy_7/s/maufpgnVo5"
+                       class="footer-social-icon reddit"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Reddit"
+                       title="Reddit">
+
+                        <i class="bi bi-reddit"></i>
+
+                    </a>
+
+                    <!-- WhatsApp -->
+
+                    <a href="https://wa.me/916304729937"
+                       class="footer-social-icon whatsapp"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="WhatsApp"
+                       title="WhatsApp">
+
+                        <i class="bi bi-whatsapp"></i>
+
+                    </a>
+
+                    <!-- YouTube -->
+
+                    <a href="https://www.youtube.com/@SarathkumarReddy"
+                       class="footer-social-icon youtube"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="YouTube"
+                       title="YouTube">
+
+                        <i class="bi bi-youtube"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- EXPLORE -->
+
+        <div class="footer-column">
+
+            <h3>Explore</h3>
+
+            <a href="/">Home</a>
+
+            <a href="#trendingSection">Discover Events</a>
+
+            <a href="#globalEvents">Global Destinations</a>
+
+            <a href="#communityEvents">Community Events</a>
+
+        </div>
+
+
+        <!-- FOR CREATORS -->
+
+        <div class="footer-column">
+
+            <h3>For Creators</h3>
+
+            <a href="/create-event.html">Host an Event</a>
+
+            <a href="/my-events.html">My Events</a>
+
+            <a href="/profile.html">My Profile</a>
+
+            <a href="#about">About Spot Events</a>
+
+        </div>
+
+
+        <!-- CREATE EVENT -->
+
+        <div class="footer-connect">
+
+            <span class="footer-eyebrow">
+                YOUR IDEAS. YOUR STAGE.
+            </span>
+
+            <h3>Make It Happen.</h3>
+
+            <p>
+                Have an idea worth sharing?
+                Bring your community together and create
+                something extraordinary with Spot Events.
+            </p>
+
+            <a href="/create-event.html" class="footer-create-button">
+
+                Create an Event
+
+                <i data-lucide="arrow-up-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER BOTTOM -->
+
+    <div class="footer-bottom">
+
+        <p>
+            &copy; 2026 Spot Events. All rights reserved.
+        </p>
+
+        <span class="footer-credit">
+            Built for people. Inspired by experiences.
+        </span>
+
+        <a href="#featuredHero" class="footer-back-top">
+
+            Back to Top
+
+            <i data-lucide="arrow-up"></i>
+
+        </a>
+
+    </div>
+
+</footer>
+</body>
+</html>

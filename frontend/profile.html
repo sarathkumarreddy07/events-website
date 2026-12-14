@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | Spot Events</title>
+
+    <link rel="stylesheet" href="/profile.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="/profile.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="profile-navbar">
+
+        <a href="/" class="brand">
+            <i data-lucide="ticket"></i>
+            Spot Events
+        </a>
+
+        <a href="/" class="back-home">
+            <i data-lucide="arrow-left"></i>
+            Back to Home
+        </a>
+
+    </header>
+
+    <main class="profile-layout" id="profileLayout" hidden>
+
+        <!-- Profile Sidebar -->
+        <aside class="profile-sidebar">
+
+            <div class="profile-identity">
+
+                <div class="avatar">
+                    <img id="avatarImage" alt="Profile picture" hidden>
+                    <span id="avatarInitial">U</span>
+                </div>
+
+                <h2 id="sidebarName">User</h2>
+                <p id="sidebarEmail"></p>
+
+                <div class="member-since">
+                    <i data-lucide="calendar-days"></i>
+                    <span id="memberSince"></span>
+                </div>
+
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <a href="#personalInformation" class="nav-item">
+                    <i data-lucide="user-round"></i>
+                    Personal Information
+                </a>
+
+                <a href="#accountSecurity" class="nav-item">
+                    <i data-lucide="shield-check"></i>
+                    Account Security
+                </a>
+
+                <a href="#connectedAccounts" class="nav-item">
+                    <i data-lucide="link"></i>
+                    Connected Accounts
+                </a>
+
+                <button type="button"
+                        class="nav-item logout-button"
+                        id="logoutButton">
+
+                    <i data-lucide="log-out"></i>
+                    Logout
+
+                </button>
+
+            </nav>
+
+        </aside>
+
+        <!-- Main Profile Content -->
+        <div class="profile-content">
+
+            <div class="page-heading">
+                <span class="eyebrow">YOUR ACCOUNT</span>
+                <h1>My Profile</h1>
+                <p>Manage your personal information and account security.</p>
+            </div>
+
+            <!-- Personal Information -->
+            <section class="settings-card" id="personalInformation">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+                        <i data-lucide="user-round"></i>
+                    </div>
+
+                    <div>
+                        <h2>Personal Information</h2>
+                        <p>View and manage your personal details.</p>
+                    </div>
+
+                </div>
+
+                <form id="profileForm">
+
+                    <div class="form-group">
+
+                        <label for="fullName">Full Name</label>
+
+                        <input type="text"
+                               id="fullName"
+                               placeholder="Enter your full name"
+                               minlength="2"
+                               maxlength="100"
+                               autocomplete="name"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <div class="input-with-badge">
+
+                            <input type="email"
+                                   id="email"
+                                   readonly>
+
+                            <span id="emailBadge"
+                                  class="verification-badge">
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="mobileNumber">Mobile Number</label>
+
+                        <input type="tel"
+                               id="mobileNumber"
+                               readonly>
+
+                    </div>
+
+                    <div id="profileMessage"
+                         class="form-message"
+                         role="status"
+                         hidden>
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit"
+                                class="primary-button"
+                                id="saveProfileButton">
+
+                            Save Changes
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Account Security -->
+            <section class="settings-card" id="accountSecurity">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+
+                    <div>
+                        <h2>Account Security</h2>
+                        <p>Keep your account safe and secure.</p>
+                    </div>
+
+                </div>
+
+                <div id="passwordSection" hidden>
+
+                    <h3>Change Password</h3>
+
+                    <form id="passwordForm">
+
+                        <div class="form-group">
+
+                            <label for="currentPassword">
+                                Current Password
+                            </label>
+
+                            <div class="password-input">
+
+                                <input type="password"
+                                       id="currentPassword"
+                                       autocomplete="current-password"
+                                       maxlength="128"
+                                       required>
+
+                                <button type="button"
+                                        class="password-toggle"
+                                        data-target="currentPassword"
+                                        aria-label="Show password">
+
+                                    <i data-lucide="eye"></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="newPassword">
+                                New Password
+                            </label>
+
+                            <div class="password-input">
+
+                                <input type="password"
+                                       id="newPassword"
+                                       autocomplete="new-password"
+                                       minlength="8"
+                                       maxlength="128"
+                                       required>
+
+                                <button type="button"
+                                        class="password-toggle"
+                                        data-target="newPassword"
+                                        aria-label="Show password">
+
+                                    <i data-lucide="eye"></i>
+
+                                </button>
+
+                            </div>
+
+                            <small class="field-hint">
+                                Password must contain at least 8 characters.
+                            </small>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="confirmPassword">
+                                Confirm New Password
+                            </label>
+
+                            <div class="password-input">
+
+                                <input type="password"
+                                       id="confirmPassword"
+                                       autocomplete="new-password"
+                                       minlength="8"
+                                       maxlength="128"
+                                       required>
+
+                                <button type="button"
+                                        class="password-toggle"
+                                        data-target="confirmPassword"
+                                        aria-label="Show password">
+
+                                    <i data-lucide="eye"></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div id="passwordMessage"
+                             class="form-message"
+                             role="status"
+                             hidden>
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button type="submit"
+                                    class="primary-button"
+                                    id="changePasswordButton">
+
+                                Update Password
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <!-- Google-only accounts -->
+                <div id="googlePasswordNotice" class="info-notice" hidden>
+
+                    <i data-lucide="info"></i>
+
+                    <p>
+                        Your account currently uses Google Sign-In.
+                        You have not set a separate password.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- Connected Accounts -->
+            <section class="settings-card" id="connectedAccounts">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">
+                        <i data-lucide="link"></i>
+                    </div>
+
+                    <div>
+                        <h2>Connected Accounts</h2>
+                        <p>View your connected sign-in methods.</p>
+                    </div>
+
+                </div>
+
+                <div class="connected-account">
+
+                    <div class="google-logo">G</div>
+
+                    <div class="connected-account-details">
+                        <h3>Google</h3>
+                        <p id="googleAccountEmail"></p>
+                    </div>
+
+                    <span id="googleConnectionStatus"
+                          class="connection-badge">
+                    </span>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Loading State -->
+    <div id="loadingState" class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading your profile...</p>
+    </div>
+
+    <!-- Error State -->
+    <div id="pageError" class="page-error" role="alert" hidden>
+
+        <i data-lucide="alert-circle"></i>
+
+        <h2>Unable to load your profile</h2>
+
+        <button type="button" id="retryButton">
+            Try Again
+        </button>
+
+    </div>
+
+    <footer class="profile-footer">
+        &copy; Spot Events. All rights reserved.
+    </footer>
+
+</body>
+</html>

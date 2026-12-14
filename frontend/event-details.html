@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Event Details | Spot Events</title>
+
+    <link rel="stylesheet" href="/event-details.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="/event-details.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header class="navbar">
+
+        <a href="/" class="brand">
+            Spot<span>Events</span>
+        </a>
+
+        <a href="/" class="back-link">
+            <i data-lucide="arrow-left"></i>
+            Back to Home
+        </a>
+
+    </header>
+
+    <main class="page-container">
+
+        <!-- Loading State -->
+
+        <div id="loadingState" class="loading-state">
+
+            <div class="spinner"></div>
+
+            <p>Loading event details...</p>
+
+        </div>
+
+        <!-- Error State -->
+
+        <div id="errorState" class="error-state" hidden>
+
+            <i data-lucide="alert-circle"></i>
+
+            <h2>Event unavailable</h2>
+
+            <p id="errorMessage">
+                This event could not be found.
+            </p>
+
+            <a href="/" class="primary-button">
+                Explore Events
+            </a>
+
+        </div>
+
+        <!-- Event Content -->
+
+        <div id="eventContent" hidden>
+
+            <!-- Event Banner -->
+
+            <section id="eventBanner" class="event-banner">
+
+                <div id="bannerPlaceholder"
+                     class="banner-placeholder">
+
+                    <i id="categoryIcon"
+                       data-lucide="calendar-days"></i>
+
+                    <span>SPOT EVENTS</span>
+
+                </div>
+
+                <img id="eventPoster" alt="Event poster" hidden>
+
+                <span id="eventStatus" class="status-badge">
+                    Published
+                </span>
+
+            </section>
+
+            <div class="event-layout">
+
+                <!-- Main Event Information -->
+
+                <div class="event-main">
+
+                    <section class="event-heading">
+
+                        <span id="eventCategory"
+                              class="category-badge"></span>
+
+                        <h1 id="eventTitle"></h1>
+
+                        <div class="organizer-label">
+
+                            <i data-lucide="user-round"></i>
+
+                            <span>
+                                Organized by
+                                <strong id="organizerName"></strong>
+                            </span>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Date and Time -->
+
+                    <section class="information-card">
+
+                        <h2>
+                            <i data-lucide="calendar-days"></i>
+                            Date & Time
+                        </h2>
+
+                        <div class="information-row">
+
+                            <div>
+                                <span class="info-label">
+                                    Starts
+                                </span>
+
+                                <p id="eventStartDate"></p>
+                            </div>
+
+                            <div>
+                                <span class="info-label">
+                                    Ends
+                                </span>
+
+                                <p id="eventEndDate"></p>
+                            </div>
+
+                        </div>
+
+                        <p id="eventTimezone"
+                           class="timezone-note"></p>
+
+                    </section>
+
+                    <!-- Location -->
+
+                    <section class="information-card">
+
+                        <h2>
+                            <i data-lucide="map-pin"></i>
+                            Location
+                        </h2>
+
+                        <div id="physicalLocation">
+
+                            <h3 id="eventVenue"></h3>
+
+                            <p id="eventCity"></p>
+
+                            <p id="eventAddress"></p>
+
+                        </div>
+
+                        <div id="onlineLocation" hidden>
+
+                            <h3>Online Event</h3>
+
+                            <p>
+                                Attend this event from anywhere.
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Event Description -->
+
+                    <section class="information-card">
+
+                        <h2>
+                            <i data-lucide="info"></i>
+                            About the Event
+                        </h2>
+
+                        <p id="eventDescription"
+                           class="event-description"></p>
+
+                    </section>
+
+                    <!-- Organizer Information -->
+
+                    <section class="information-card">
+
+                        <h2>
+                            <i data-lucide="users"></i>
+                            Meet the Organizer
+                        </h2>
+
+                        <div class="organizer-profile">
+
+                            <div id="organizerInitial"
+                                 class="organizer-avatar">
+                                O
+                            </div>
+
+                            <div>
+
+                                <h3 id="organizerFullName"></h3>
+
+                                <p>Event Organizer</p>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <!-- Ticket Booking Sidebar -->
+
+                <aside class="event-sidebar">
+
+                    <section class="booking-card">
+
+                        <span class="booking-label">
+                            RESERVE YOUR SPOT
+                        </span>
+
+                        <h2>Event Tickets</h2>
+
+                        <div class="price-section">
+
+                            <span>Ticket Price</span>
+
+                            <strong id="ticketPrice"></strong>
+
+                            <p id="ticketPriceNote"></p>
+
+                        </div>
+
+                        <div class="ticket-availability">
+
+                            <div class="availability-heading">
+
+                                <span>Available Tickets</span>
+
+                                <strong id="availableTickets"></strong>
+
+                            </div>
+
+                            <div class="progress-track">
+
+                                <div id="ticketProgress"
+                                     class="progress-fill">
+                                </div>
+
+                            </div>
+
+                            <p id="ticketAvailabilityMessage"></p>
+
+                        </div>
+
+                        <button id="bookButton"
+                                class="primary-button"
+                                type="button"
+                                disabled>
+
+                            <i data-lucide="ticket"></i>
+                            Book Now
+
+                        </button>
+
+                        <p id="bookingNote" class="booking-note">
+                            Online booking will be available soon.
+                        </p>
+
+                        <button id="shareButton"
+                                class="secondary-button"
+                                type="button">
+
+                            <i data-lucide="share-2"></i>
+                            Share Event
+
+                        </button>
+
+                    </section>
+
+                    <!-- Platform Information -->
+
+                    <section class="platform-card">
+
+                        <i data-lucide="heart-handshake"></i>
+
+                        <div>
+
+                            <h3>Support Independent Creators</h3>
+
+                            <p>
+                                Discover experiences created by
+                                independent organizers and communities.
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                </aside>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Toast Notification -->
+
+    <div id="toast" class="toast" role="status" hidden>
+
+        <i data-lucide="check-circle"></i>
+
+        <span id="toastMessage"></span>
+
+    </div>
+
+    <footer class="footer">
+
+        <p>© 2026 Spot Events. Experiences worth sharing.</p>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Events | Spot Events</title>
+
+    <link rel="stylesheet" href="/my-events.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="/my-events.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header class="navbar">
+
+        <a href="/" class="brand">
+            Spot<span>Events</span>
+        </a>
+
+        <nav class="nav-actions">
+
+            <a href="/" class="back-link">
+                <i data-lucide="arrow-left"></i>
+                Back to Home
+            </a>
+
+            <a href="/profile.html" class="profile-link">
+                <i data-lucide="user"></i>
+                My Profile
+            </a>
+
+        </nav>
+
+    </header>
+
+    <main class="dashboard-container">
+
+        <!-- Dashboard Heading -->
+
+        <section class="dashboard-heading">
+
+            <div>
+                <span class="eyebrow">CREATOR DASHBOARD</span>
+
+                <h1>My Events</h1>
+
+                <p>
+                    Create, track and manage all your events in one place.
+                </p>
+            </div>
+
+            <a href="/create-event.html" class="create-button">
+                <i data-lucide="plus"></i>
+                Create New Event
+            </a>
+
+        </section>
+
+        <!-- Loading State -->
+
+        <div id="loadingState" class="loading-state">
+            <div class="spinner"></div>
+            <p>Loading your events...</p>
+        </div>
+
+        <!-- Error State -->
+
+        <div id="errorState" class="error-state" hidden>
+
+            <i data-lucide="alert-circle"></i>
+
+            <h2>Unable to load your events</h2>
+
+            <p id="errorMessage">
+                Something went wrong. Please try again.
+            </p>
+
+            <button id="retryButton" class="create-button">
+                Try Again
+            </button>
+
+        </div>
+
+        <!-- Dashboard Content -->
+
+        <div id="dashboardContent" hidden>
+
+            <!-- Statistics -->
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+                        <i data-lucide="calendar-days"></i>
+                    </div>
+
+                    <p>Total Events</p>
+
+                    <h2 id="totalEvents">0</h2>
+
+                    <span>All your created events</span>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+                        <i data-lucide="check-circle"></i>
+                    </div>
+
+                    <p>Published Events</p>
+
+                    <h2 id="publishedEvents">0</h2>
+
+                    <span>Publicly listed events</span>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">
+                        <i data-lucide="ticket"></i>
+                    </div>
+
+                    <p>Tickets Sold</p>
+
+                    <h2 id="ticketsSold">0</h2>
+
+                    <span>Total recorded ticket sales</span>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+                        <i data-lucide="indian-rupee"></i>
+                    </div>
+
+                    <p>Revenue</p>
+
+                    <h2 id="totalRevenue">—</h2>
+
+                    <span>Payment integration coming soon</span>
+
+                </div>
+
+            </section>
+
+            <!-- Event Controls -->
+
+            <section class="events-toolbar">
+
+                <div>
+                    <h2>Your Events</h2>
+                    <p>Manage your published and upcoming events.</p>
+                </div>
+
+                <div class="toolbar-actions">
+
+                    <div class="search-box">
+
+                        <i data-lucide="search"></i>
+
+                        <input
+                            type="search"
+                            id="eventSearch"
+                            placeholder="Search your events..."
+                            aria-label="Search your events"
+                        >
+
+                    </div>
+
+                    <select id="statusFilter" aria-label="Filter by status">
+
+                        <option value="all">All Events</option>
+                        <option value="published">Published</option>
+                        <option value="draft">Draft</option>
+                        <option value="cancelled">Cancelled</option>
+                        <option value="completed">Completed</option>
+
+                    </select>
+
+                </div>
+
+            </section>
+
+            <!-- Dynamic Event Cards -->
+
+            <section id="eventsGrid" class="events-grid">
+                <!-- Event cards will be generated using JavaScript -->
+            </section>
+
+            <!-- Empty State -->
+
+            <section id="emptyState" class="empty-state" hidden>
+
+                <div class="empty-icon">
+                    <i data-lucide="calendar-plus"></i>
+                </div>
+
+                <h2>You haven't created any events yet.</h2>
+
+                <p>
+                    Bring your ideas to life and connect with your
+                    audience by creating your first event.
+                </p>
+
+                <a href="/create-event.html" class="create-button">
+                    <i data-lucide="plus"></i>
+                    Create Your First Event
+                </a>
+
+            </section>
+
+            <!-- No Search Results -->
+
+            <section id="noResultsState" class="empty-state" hidden>
+
+                <div class="empty-icon">
+                    <i data-lucide="search"></i>
+                </div>
+
+                <h2>No matching events</h2>
+
+                <p>Try a different search or change your filter.</p>
+
+                <button id="clearFiltersButton" class="create-button">
+                    Clear Filters
+                </button>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Notification -->
+
+    <div id="toast" class="toast" role="status" hidden>
+        <i data-lucide="check-circle"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <footer class="dashboard-footer">
+        <p>© 2026 Spot Events. Built for creators.</p>
+    </footer>
+
+</body>
+</html>

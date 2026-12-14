@@ -1,9 +1,18 @@
-# Ignore all PNG files anywhere in the repository
-*.png
+# Dependencies
+node_modules/
 
-# Optional: also ignore JPG, JPEG, SVG, GIF, WebP
-*.jpg
-*.jpeg
-*.svg
-*.gif
-*.webp
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Editor configuration
+.vscode/
+
+# Temporary files
+backend_temp/
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
